@@ -3,36 +3,92 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PriceChecked — Real Black Friday Deals, Verified One by One</title>
-<meta name="description" content="A hand-checked finder for real Black Friday and Cyber Monday deals: every price read at the store, with the usual price, the discount and the time it was checked.">
+<meta name="theme-color" content="#F4F2ED">
+<title>PriceChecked — Hand-Checked Black Friday 2026 Deals</title>
+<meta name="description" content="A hand-checked finder for real Black Friday 2026 deals: every price read directly at Walmart, Best Buy, and Target, with usual prices, honest verdicts, and checked times.">
 <link rel="stylesheet" href="style.css">
+<script src="vendor/gsap.min.js" defer></script>
 <script type="module" src="main.js"></script>
 </head>
 <body>
+<a class="skip-link" href="#app">Skip to deals</a>
+
 <header class="site-head">
-  <div class="site-head-inner">
-    <div class="brand-block">
-      <a class="brand" href="#/">Price<span>Checked</span></a>
-      <div class="brand-badges">
-        <span class="badge-pill badge-bf">Black Friday 2026</span>
-        <span class="badge-pill badge-verified">
-          <svg width="11" height="11" viewBox="0 0 12 12" fill="none" aria-hidden="true"><path d="M10 3L5 9 2 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          Hand-verified prices
+  <div class="wrap site-head-inner">
+    <div class="brand-group">
+      <a class="brand" href="#/" aria-label="PriceChecked home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M3.5 11.2V5.5C3.5 4.39543 4.39543 3.5 5.5 3.5H11.2C11.7304 3.5 12.2391 3.71071 12.6142 4.08579L20.0858 11.5574C20.8668 12.3384 20.8668 13.6048 20.0858 14.3858L14.3858 20.0858C13.6048 20.8668 12.3384 20.8668 11.5574 20.0858L4.08579 12.6142C3.71071 12.2391 3.5 11.7304 3.5 11.2Z" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>
+            <circle cx="7.75" cy="7.75" r="1.35" fill="#C23418"/>
+            <path d="M9.5 13.3L11.5 15.3L15.6 11.2" stroke="#C23418" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
         </span>
-      </div>
+        <span class="brand-name">Price<span class="brand-accent">Checked</span></span>
+      </a>
+      <span class="edition-tag">Black Friday 2026</span>
     </div>
-    <p class="tagline">Every deal read at the store page — no scraped lists, no made-up prices.</p>
+
+    <div class="head-meta">
+      <span class="verified-status">
+        <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <circle cx="8" cy="8" r="6.5" stroke="currentColor" stroke-width="1.6"/>
+          <path d="M5.4 8.2L7.2 10L10.8 6.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+        Prices read by hand at the store
+      </span>
+      <button type="button" class="head-link" id="jump-methodology">How we check</button>
+    </div>
   </div>
 </header>
-<main id="app"></main>
-<footer class="site-foot">
-  <div class="site-foot-inner">
-    <div class="foot-honesty">
-      <svg class="foot-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="1.8"/><path d="M12 8v4m0 4h.01" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-      <div>
-        <p><strong>Why no Amazon?</strong> Its site refused access to the browser doing the checking, so no Amazon price could be read — and a price we could not read does not get listed. Every other deal on this page was opened at its store and read by hand during Black Friday weekend 2026. Prices and stock change fast: the price you see at the store wins. "Usual price" is the list or was-price the store itself showed next to the sale price when we checked.</p>
-        <p class="foot-small">PriceChecked is an independent finder. Store names belong to their owners; links go straight to the product at that store.</p>
-      </div>
+
+<main id="app" tabindex="-1"></main>
+
+<footer class="site-foot" id="methodology">
+  <div class="wrap site-foot-inner">
+    <div class="foot-head">
+      <h2>How PriceChecked verifies these deals</h2>
+      <p>No scraped feeds, no sponsored placements, and no estimated street prices.</p>
+    </div>
+
+    <div class="foot-grid">
+      <section class="foot-card" aria-labelledby="note-amazon">
+        <div class="foot-card-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M10 6.5V10.5M10 13.5H10.01" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <h3 id="note-amazon">Why no Amazon?</h3>
+        <p>Amazon's site refused access to the browser doing the checking, so no Amazon price could be read — and a price we could not read does not get listed.</p>
+      </section>
+
+      <section class="foot-card" aria-labelledby="note-handchecked">
+        <div class="foot-card-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+            <circle cx="10" cy="10" r="7.5" stroke="currentColor" stroke-width="1.6"/>
+            <path d="M10 5.8V10L12.8 11.8" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 id="note-handchecked">Read by hand at the store</h3>
+        <p>Every other deal on this page was opened at its store product page and read by hand during Black Friday weekend 2026. Prices and stock change fast: the price you see at the store wins.</p>
+      </section>
+
+      <section class="foot-card" aria-labelledby="note-usual">
+        <div class="foot-card-icon" aria-hidden="true">
+          <svg width="18" height="18" viewBox="0 0 20 20" fill="none">
+            <path d="M4 13.5L8.2 9.3L11.2 12.3L16 7.5" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12.5 7.5H16V11" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <h3 id="note-usual">What "usual price" means</h3>
+        <p>"Usual price" is the list, regular, or comparable value the store itself showed next to the sale price when we checked — never a third-party guess.</p>
+      </section>
+    </div>
+
+    <div class="foot-colophon">
+      <span>PriceChecked is an independent finder. Store names belong to their owners; links go straight to the product at that store.</span>
+      <button type="button" class="colophon-top" id="jump-top">Back to top</button>
     </div>
   </div>
 </footer>
